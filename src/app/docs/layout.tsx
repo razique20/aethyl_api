@@ -82,6 +82,27 @@ export const endpoints = [
     ]
   }
 ];
+export const docGroups = [
+  {
+    title: 'General',
+    items: [
+      { title: 'Introduction', slug: 'introduction' },
+      { title: 'Quickstart', slug: 'quickstart' },
+      { title: 'Technology Stack', slug: 'tech-stack' },
+    ]
+  },
+  {
+    title: 'Escrow API',
+    items: endpoints.map(e => ({ title: e.title, slug: e.slug }))
+  },
+  {
+    title: 'Security',
+    items: [
+      { title: 'Smart Contracts', slug: 'smart-contracts' },
+      { title: 'Data Privacy', slug: 'data-privacy' },
+    ]
+  }
+];
 
 export default function DocsLayout({
   children,
@@ -96,29 +117,24 @@ export default function DocsLayout({
 
         {/* Sidebar */}
         <aside className="w-72 sticky top-32 self-start h-[calc(100vh-160px)] overflow-y-auto border-r border-white/5 p-8 hidden lg:block">
-          <nav className="space-y-8">
-            <div>
-              <h4 className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mb-4">Endpoints</h4>
-              <ul className="space-y-2">
-                {endpoints.map((e) => (
-                  <li key={e.slug}>
-                    <Link 
-                      href={`/docs/${e.slug}`}
-                      className="text-sm font-medium text-white/50 hover:text-white transition-all block py-1.5 px-3 rounded-lg hover:bg-white/5"
-                    >
-                      {e.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mb-4">Getting Started</h4>
-              <ul className="space-y-2 px-3">
-                <li className="text-xs font-medium text-white/40 hover:text-white transition-colors cursor-pointer">Quickstart</li>
-                <li className="text-xs font-medium text-white/40 hover:text-white transition-colors cursor-pointer">Contract Addresses</li>
-              </ul>
-            </div>
+          <nav className="space-y-10">
+            {docGroups.map((group) => (
+              <div key={group.title}>
+                <h4 className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em] mb-4">{group.title}</h4>
+                <ul className="space-y-1">
+                  {group.items.map((item) => (
+                    <li key={item.slug}>
+                      <Link 
+                        href={`/docs/${item.slug}`}
+                        className="text-sm font-medium text-white/50 hover:text-white transition-all block py-2 px-3 rounded-xl hover:bg-white/5"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
         </aside>
 

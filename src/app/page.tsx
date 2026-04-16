@@ -56,9 +56,11 @@ export default function Home() {
               <span>Launch Dashboard</span>
               <ArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <button className="px-8 py-4 rounded-2xl glass font-bold hover:bg-white/10 transition-all text-lg border-white/20">
-              Read Documentation
-            </button>
+            <Link href="/docs">
+              <button className="px-8 py-4 rounded-2xl glass font-bold hover:bg-white/10 transition-all text-lg border-white/20 w-full sm:w-auto">
+                Read Documentation
+              </button>
+            </Link>
           </motion.div>
         </div>
       </section>
